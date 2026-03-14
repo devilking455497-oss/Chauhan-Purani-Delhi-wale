@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chauhan Purani Delhi - Authentic Flavors from Old Delhi | Sangam Vihar, New Delhi</title>
+    <style>
+        /* Foody Theme: Warm colors, appetizing gradients, food icons, drool-worthy fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #d4a574;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b35 50%, #f7931e 100%);
+        }
+        
+        /* Header with steaming effect */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(255,107,53,0.3);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #d4a574;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section - Mouthwatering Background */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23ff6b35" width="1200" height="800"/><circle fill="%23ff9a56" cx="200" cy="200" r="150" opacity="0.8"/><circle fill="%23f7931e" cx="800" cy="300" r="200" opacity="0.6"/><circle fill="%23d4a574" cx="1000" cy="600" r="120" opacity="0.7"/><path fill="%23ff6b35" opacity="0.4" d="M0 400 Q300 200 600 400 T1200 400 V800 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            animation: steam 3s ease-in-out infinite;
+        }
+        
+        @keyframes steam {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #ff9a56;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, #ff6b35, #ff9a56);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,107,53,0.6);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 2rem;
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        .about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #fff;
+        }
+        
+        /* Menu Grid - Food Cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .menu-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .menu-card:hover::before {
+            left: 100%;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .menu-card h3 {
+            font-size: 1.8rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 1rem 0;
+        }
+        
+        /* Location Section */
+        .location {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #ff6b35, #ff9a56);
+            border-radius: 15px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(255,107,53,0.5);
+            transform: scale(1.02);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.9);
+            color: #d4a574;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Floating food particles */
+        .food-particle {
+            position: fixed;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(-10px) rotate(240deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Food Particles -->
+    <div class="food-particle" style="top:10%; left:10%; animation-delay:0s;">🍲</div>
+    <div class="food-particle" style="top:20%; right:15%; animation-delay:1s;">🥘</div>
+    <div class="food-particle" style="bottom:30%; left:20%; animation-delay:2s;">🍛</div>
+    <div class="food-particle" style="top:60%; right:25%; animation-delay:3s;">🍢</div>
+    <div class="food-particle" style="bottom:20%; right:10%; animation-delay:4s;">🌶️</div>
+
+    <header>
+        <nav>
+            <div class="logo">🍽️ Chauhan Purani Delhi</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Chauhan Purani Delhi</h1>
+            <p>Authentic Old Delhi Flavors in Sangam Vihar, New Delhi<br>
+            Where Every Bite Tells a Story of Tradition & Spice 🔥</p>
+            <a href="#menu" class="cta-button">🍛 Explore Menu</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>🌟 Our Story</h2>
+        <p>From the bustling streets of Purani Dilli to the heart of Sangam Vihar, 
+        Chauhan Purani Delhi brings you the soul of Old Delhi cuisine. 
+        Our family recipes have been perfected over generations, 
+        carrying the aroma of Chandni Chowk and the spice of Jama Masjid 
+        right to your plate. Every dish is crafted with love, 
+        tradition, and the finest ingredients.</p>
+        <p><strong>"Ghar ka khana, Dilli ka swad!"</strong></p>
+    </section>
+
+    <section id="menu">
+        <h2>🍲 Signature Dishes</h2>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <h3>🥘 Nihari</h3>
+                <p>Slow-cooked lamb shank in aromatic spices, 
+                served with hot naan. A true Dilli breakfast!</p>
+                <div class="price">₹350</div>
+            </div>
+            <div class="menu-card">
+                <h3>🍛 Haleem</h3>
+                <p>Rich, creamy lentil-meat stew slow-cooked for 12 hours. 
+                Ramadan special available all year!</p>
+                <div class="price">₹280</div>
+            </div>
+            <div class="menu-card">
+                <h3>🍖 Mutton Burrah</h3>
+                <p>Tender ribs marinated in curd & spices, 
+                cooked in clay tandoor. Finger-licking good!</p>
+                <div class="price">₹450</div>
+            </div>
+            <div class="menu-card">
+                <h3>🌮 Kathi Roll</h3>
+                <p>Spicy keema wrapped in roomali roti with 
+                green chutney. Perfect street food!</p>
+                <div class="price">₹180</div>
+            </div>
+            <div class="menu-card">
+                <h3>🍳 Anda Bhurji</h3>
+                <p>Spicy scrambled eggs with onions & tomatoes. 
+                Breakfast of champions!</p>
+                <div class="price">₹120</div>
+            </div>
+            <div class="menu-card">
+                <h3>🥙 Bedmi Puri</h3>
+                <p>Deep-fried puris stuffed with spiced lentils, 
+                served with spicy aloo sabzi.</p>
+                <div class="price">₹90</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="location">
+        <h2>📍 Find Us</h2>
+        <div class="map-placeholder">
+            🗺️ Sangam Vihar, New Delhi<br>
+            Near Sector 13 Market
+        </div>
+        <p><strong>Address:</strong> Shop No. 12, Main Market, Sangam Vihar,<br>
+        New Delhi - 110080</p>
+        <p><strong>Hours:</strong> 8 AM - 11 PM Daily<br>
+        <strong>Phone:</strong> +91 98765 43210</p>
+    </section>
+
+    <section id="contact">
+        <h2>💬 Let's Connect</h2>
+        <form class="contact-form">
+            <div class="form-group">
+                <input type="text" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" placeholder="Your Phone">
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="Your Message... (Reservations, Orders, Feedback)"></textarea>
+            </div>
+            <button type="submit" class="cta-button" style="width:100%; margin-top:1rem;">Send Message 🍲</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Chauhan Purani Delhi | Sangam Vihar, New Delhi | 
+        Bringing Old Delhi to Your Plate 🌟</p>
+        <p>Made with ❤️ and lots of Masala!</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent. We\'ll respond soon! 🍛');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0,0,0,0.98)';
+            } else {
+                header.style.background = 'rgba(0,0,0,0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
